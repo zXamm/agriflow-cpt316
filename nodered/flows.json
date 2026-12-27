@@ -7,332 +7,6 @@
         "info": "Event-driven Node-RED orchestrator for AgriFlow (CPT316 Assignment 2)"
     },
     {
-        "id": "70519ab5af65c43b",
-        "type": "ui_base",
-        "theme": {
-            "name": "theme-dark",
-            "lightTheme": {
-                "default": "#0094CE",
-                "baseColor": "#0094CE",
-                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
-                "edited": true,
-                "reset": false
-            },
-            "darkTheme": {
-                "default": "#097479",
-                "baseColor": "#15803d",
-                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
-                "edited": true,
-                "reset": false
-            },
-            "customTheme": {
-                "name": "Untitled Theme 1",
-                "default": "#4B7930",
-                "baseColor": "#4B7930",
-                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
-            },
-            "themeState": {
-                "base-color": {
-                    "default": "#097479",
-                    "value": "#15803d",
-                    "edited": true
-                },
-                "page-titlebar-backgroundColor": {
-                    "value": "#15803d",
-                    "edited": false
-                },
-                "page-backgroundColor": {
-                    "value": "#111111",
-                    "edited": false
-                },
-                "page-sidebar-backgroundColor": {
-                    "value": "#333333",
-                    "edited": false
-                },
-                "group-textColor": {
-                    "value": "#20c25c",
-                    "edited": false
-                },
-                "group-borderColor": {
-                    "value": "#555555",
-                    "edited": false
-                },
-                "group-backgroundColor": {
-                    "value": "#333333",
-                    "edited": false
-                },
-                "widget-textColor": {
-                    "value": "#eeeeee",
-                    "edited": false
-                },
-                "widget-backgroundColor": {
-                    "value": "#15803d",
-                    "edited": false
-                },
-                "widget-borderColor": {
-                    "value": "#333333",
-                    "edited": false
-                },
-                "base-font": {
-                    "value": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
-                }
-            },
-            "angularTheme": {
-                "primary": "indigo",
-                "accents": "blue",
-                "warn": "red",
-                "background": "grey",
-                "palette": "light"
-            }
-        },
-        "site": {
-            "name": "Node-RED Dashboard",
-            "hideToolbar": "false",
-            "allowSwipe": "false",
-            "lockMenu": "false",
-            "allowTempTheme": "true",
-            "dateFormat": "DD/MM/YYYY",
-            "sizes": {
-                "sx": 48,
-                "sy": 48,
-                "gx": 6,
-                "gy": 6,
-                "cx": 6,
-                "cy": 6,
-                "px": 0,
-                "py": 0
-            }
-        }
-    },
-    {
-        "id": "aedc84423eb85898",
-        "type": "ui_tab",
-        "name": "Tab 1",
-        "icon": "dashboard",
-        "order": 1
-    },
-    {
-        "id": "d4afb1d69ad738ce",
-        "type": "ui_group",
-        "name": "Group 1",
-        "tab": "aedc84423eb85898",
-        "order": 1,
-        "disp": true,
-        "width": 6
-    },
-    {
-        "id": "121ab5fd9ed6927d",
-        "type": "ui_group",
-        "name": "Group 2",
-        "tab": "aedc84423eb85898",
-        "order": 2,
-        "disp": true,
-        "width": 6
-    },
-    {
-        "id": "98bf9348cdd35405",
-        "type": "ui_group",
-        "name": "Group 3",
-        "tab": "aedc84423eb85898",
-        "order": 3,
-        "disp": true,
-        "width": 6
-    },
-    {
-        "id": "ui-tab-farm",
-        "type": "ui_tab",
-        "name": "Smart Farming",
-        "icon": "dashboard",
-        "order": 1,
-        "disabled": false,
-        "hidden": false
-    },
-    {
-        "id": "ui-grp-sim",
-        "type": "ui_group",
-        "name": "Live Sensor Controls (Zone B)",
-        "tab": "ui-tab-farm",
-        "order": 1,
-        "disp": true,
-        "width": "6",
-        "collapse": false
-    },
-    {
-        "id": "ui-grp-gauges",
-        "type": "ui_group",
-        "name": "Live Telemetry & Crop Health",
-        "tab": "ui-tab-farm",
-        "order": 2,
-        "disp": true,
-        "width": "6",
-        "collapse": false
-    },
-    {
-        "id": "ui-grp-chart",
-        "type": "ui_group",
-        "name": "Real-Time Agronomic Trend Chart",
-        "tab": "ui-tab-farm",
-        "order": 3,
-        "disp": true,
-        "width": "12",
-        "collapse": false
-    },
-    {
-        "id": "mqtt-broker-hivemq",
-        "type": "mqtt-broker",
-        "name": "HiveMQ Public Broker",
-        "broker": "broker.hivemq.com",
-        "port": "1883",
-        "clientid": "",
-        "autoConnect": true,
-        "usetls": false,
-        "protocolVersion": "4",
-        "keepalive": "60",
-        "cleansession": true,
-        "birthTopic": "",
-        "birthQos": "0",
-        "birthPayload": "",
-        "closeTopic": "",
-        "closeQos": "0",
-        "closePayload": "",
-        "willTopic": "",
-        "willQos": "0",
-        "willPayload": ""
-    },
-    {
-        "id": "ui-tab-farm-v3",
-        "type": "ui_tab",
-        "name": "Smart Farm Command Center",
-        "icon": "fa-leaf",
-        "order": 1,
-        "disabled": false,
-        "hidden": false
-    },
-    {
-        "id": "ui-grp-zone-a",
-        "type": "ui_group",
-        "name": "🥬 Zone A — Hydroponic Lettuce",
-        "tab": "ui-tab-farm-v3",
-        "order": 1,
-        "disp": true,
-        "width": "4",
-        "collapse": false
-    },
-    {
-        "id": "ui-grp-zone-b",
-        "type": "ui_group",
-        "name": "🌶️ Zone B — Cili Kulai Plot",
-        "tab": "ui-tab-farm-v3",
-        "order": 2,
-        "disp": true,
-        "width": "4",
-        "collapse": false
-    },
-    {
-        "id": "ui-grp-zone-c",
-        "type": "ui_group",
-        "name": "🌳 Zone C — Durian Nursery",
-        "tab": "ui-tab-farm-v3",
-        "order": 3,
-        "disp": true,
-        "width": "4",
-        "collapse": false
-    },
-    {
-        "id": "ui-grp-controls-v3",
-        "type": "ui_group",
-        "name": "🎛️ Farm Zone Control Panel",
-        "tab": "ui-tab-farm-v3",
-        "order": 4,
-        "disp": true,
-        "width": "6",
-        "collapse": false
-    },
-    {
-        "id": "ui-grp-gauges-v3",
-        "type": "ui_group",
-        "name": "📊 Active Zone Live Gauges",
-        "tab": "ui-tab-farm-v3",
-        "order": 5,
-        "disp": true,
-        "width": "6",
-        "collapse": false
-    },
-    {
-        "id": "ui-grp-chart-v3",
-        "type": "ui_group",
-        "name": "📈 Real-Time Agronomic Trend",
-        "tab": "ui-tab-farm-v3",
-        "order": 6,
-        "disp": true,
-        "width": "12",
-        "collapse": false
-    },
-    {
-        "id": "mqtt-broker-hivemq-v3",
-        "type": "mqtt-broker",
-        "name": "HiveMQ Public Broker",
-        "broker": "broker.hivemq.com",
-        "port": "1883",
-        "clientid": "",
-        "autoConnect": true,
-        "usetls": false,
-        "protocolVersion": "4",
-        "keepalive": "60",
-        "cleansession": true,
-        "birthTopic": "",
-        "birthQos": "0",
-        "birthPayload": "",
-        "closeTopic": "",
-        "closeQos": "0",
-        "closePayload": "",
-        "willTopic": "",
-        "willQos": "0",
-        "willPayload": ""
-    },
-    {
-        "id": "mqtt-broker-hivemq-v4",
-        "type": "mqtt-broker",
-        "name": "HiveMQ Public Broker",
-        "broker": "broker.hivemq.com",
-        "port": "1883",
-        "clientid": "",
-        "autoConnect": true,
-        "usetls": false,
-        "protocolVersion": "4",
-        "keepalive": "60",
-        "cleansession": true
-    },
-    {
-        "id": "ui_tab_greenhouse",
-        "type": "ui_tab",
-        "name": "AgriFlow Greenhouse",
-        "icon": "dashboard",
-        "order": 1,
-        "disabled": false,
-        "hidden": false
-    },
-    {
-        "id": "ui_group_telemetry",
-        "type": "ui_group",
-        "name": "Zone A Live Telemetry",
-        "tab": "ui_tab_greenhouse",
-        "order": 1,
-        "disp": true,
-        "width": "6",
-        "collapse": false
-    },
-    {
-        "id": "ui_group_control",
-        "type": "ui_group",
-        "name": "Irrigation & Alerts",
-        "tab": "ui_tab_greenhouse",
-        "order": 2,
-        "disp": true,
-        "width": "6",
-        "collapse": false
-    },
-    {
         "id": "node_http_in",
         "type": "http in",
         "z": "tab_agriflow",
@@ -611,7 +285,8 @@
         "y": 460,
         "wires": [
             [
-                "node_tpl_toast"
+                "node_tpl_toast",
+                "2aeac59d8b99f5da"
             ]
         ]
     },
@@ -817,5 +492,109 @@
         "wires": [
             []
         ]
+    },
+    {
+        "id": "2aeac59d8b99f5da",
+        "type": "delay",
+        "z": "tab_agriflow",
+        "name": "",
+        "pauseType": "rate",
+        "timeout": "5",
+        "timeoutUnits": "seconds",
+        "rate": "1",
+        "nbRateUnits": "20",
+        "rateUnits": "second",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": true,
+        "allowrate": false,
+        "outputs": 1,
+        "x": 1420,
+        "y": 380,
+        "wires": [
+            [
+                "5350d428cf64b6e2"
+            ]
+        ]
+    },
+    {
+        "id": "5350d428cf64b6e2",
+        "type": "function",
+        "z": "tab_agriflow",
+        "name": "Build Telegram Alert",
+        "func": "const d = msg.payload;\n\nconst text = [\n    `🚨 AGRIFLOW CRITICAL ALERT (${d.zone} - ${d.crop})`,\n    `• Issue: ${d.alert}`,\n    `• Soil Moisture: ${d.moisture}%`,\n    `• Temperature: ${d.temperature}°C`,\n    `• Humidity: ${d.humidity}%`,\n    `• Pump Action: ${d.pump_status} (${d.duration_sec}s)`,\n    `• Time: ${d.timestamp}`\n].join(\"\\n\");\n\nmsg.headers = { \"Content-Type\": \"application/json\" };\nmsg.payload = {\n    chat_id: \"YOUR_CHAT_ID\",\n    text: text\n};\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1680,
+        "y": 380,
+        "wires": [
+            [
+                "79f6d6230ed09853"
+            ]
+        ]
+    },
+    {
+        "id": "79f6d6230ed09853",
+        "type": "http request",
+        "z": "tab_agriflow",
+        "name": "Send Telegram",
+        "method": "POST",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "https://api.telegram.org/botYOUR_TELEGRAM_BOT_TOKEN/sendMessage",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 1960,
+        "y": 380,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "ui_group_telemetry",
+        "type": "ui_group",
+        "name": "Zone A Live Telemetry",
+        "tab": "ui_tab_greenhouse",
+        "order": 1,
+        "disp": true,
+        "width": "6",
+        "collapse": false
+    },
+    {
+        "id": "ui_group_control",
+        "type": "ui_group",
+        "name": "Irrigation & Alerts",
+        "tab": "ui_tab_greenhouse",
+        "order": 2,
+        "disp": true,
+        "width": "6",
+        "collapse": false
+    },
+    {
+        "id": "ui_tab_greenhouse",
+        "type": "ui_tab",
+        "name": "AgriFlow Greenhouse",
+        "icon": "dashboard",
+        "order": 1,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "be18f0cb7d50749f",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6"
+        }
     }
 ]
