@@ -1,4 +1,4 @@
-Here's a clean, submission-ready README.md tailored to your AgriFlow repository. Copy everything inside the code block below, paste it into C:\agriflow-cpt316\README.md, and fill in your 4 team members' names.
+
 
 # 🌱 AgriFlow: A Multi-Paradigm Smart Irrigation & Greenhouse Monitoring System
 
@@ -117,10 +117,10 @@ Response Payload:
 👥 Team Members & Task Delegation
 
 Member	Role & Module	Branch
-[Member 1 Name]	C++ OOP Edge Sensor Simulator	feat/cpp-sensors
-[Member 2 Name]	Python Flask OOP Decision Engine	feat/python-api
-[Member 3 Name]	Node-RED Event-Driven Flow & Dashboard	feat/nodered-flows
-[Member 4 Name]	System Integration, Testing & Documentation	docs/integration-report
+[Muhammad Irham]	C++ OOP Edge Sensor Simulator	feat/cpp-sensors
+[Muhammad Hafizuddin]	Python Flask OOP Decision Engine	feat/python-api
+[Muhammad Aiman]	Node-RED Event-Driven Flow & Dashboard	feat/nodered-flows
+[Sharvesh]	System Integration, Testing & Documentation	docs/integration-report
 
 
 ---
