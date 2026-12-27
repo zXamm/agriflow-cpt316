@@ -354,8 +354,9 @@
         "type": "function",
         "z": "tab_agriflow",
         "name": "1. Validate & Save Telemetry",
-        "func": "const data = typeof msg.payload === 'string'\n    ? JSON.parse(msg.payload)\n    : msg.payload;\n\nif (data.moisture === undefined || data.temperature === undefined || data.humidity === undefined) {\n    node.warn('Invalid sensor payload received');\n    return null;\n}\n\nmsg.telemetry = {\n    zone: data.zone || 'Zone A',\n    moisture: Number(data.moisture),\n    temperature: Number(data.temperature),\n    humidity: Number(data.humidity),\n    timestamp: new Date().toLocaleTimeString()\n};\n\nmsg.payload = msg.telemetry;\nmsg.headers = { 'Content-Type': 'application/json' };\nreturn msg;",
+        "func": "const data = typeof msg.payload === 'string'\n    ? JSON.parse(msg.payload)\n    : msg.payload;\n\nif (data.moisture === undefined || data.temperature === undefined || data.humidity === undefined) {\n    node.warn('Invalid sensor payload received');\n    return null;\n}\n\nmsg.telemetry = {\n    zone: flow.get('selectedZone') || data.zone || 'Zone A',\n    moisture: Number(data.moisture),\n    temperature: Number(data.temperature),\n    humidity: Number(data.humidity),\n    timestamp: new Date().toLocaleTimeString()\n};\n\nmsg.payload = msg.telemetry;\nmsg.headers = { 'Content-Type': 'application/json' };\nreturn msg;",
         "outputs": 1,
+        "timeout": "",
         "noerr": 0,
         "initialize": "",
         "finalize": "",
@@ -396,6 +397,7 @@
         "name": "2. Merge & Apply Override",
         "func": "const decision = msg.payload;\nconst t = msg.telemetry;\n\nconst manualOverride = flow.get('manualOverride') || false;\nconst finalPump = manualOverride ? 'ON (MANUAL)' : decision.pump_status;\n\nconst combined = {\n    ...t,\n    ...decision,\n    pump_status: finalPump\n};\n\nconst outHttp = { payload: combined, res: msg.res, statusCode: 200 };\nconst outMoisture = { payload: t.moisture };\nconst outTemp = { payload: t.temperature };\nconst outHumidity = { payload: t.humidity };\nconst outStatus = { payload: combined };\n\nreturn [outHttp, outMoisture, outTemp, outHumidity, outStatus];",
         "outputs": 5,
+        "timeout": "",
         "noerr": 0,
         "initialize": "",
         "finalize": "",
@@ -419,7 +421,8 @@
             [
                 "node_ui_pump",
                 "node_ui_alert",
-                "node_switch_critical"
+                "node_switch_critical",
+                "2c6eb057f2835963"
             ]
         ]
     },
@@ -695,5 +698,82 @@
         "wires": [
             []
         ]
+    },
+    {
+        "id": "ecec62b98f2c284e",
+        "type": "ui_dropdown",
+        "z": "tab_agriflow",
+        "name": "",
+        "label": "Active Crop Zone",
+        "tooltip": "",
+        "place": "Select option",
+        "group": "ui_group_control",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "multiple": false,
+        "options": [
+            {
+                "label": "Zone A - Tomato (Min 35%, Max 32°C)",
+                "value": "Zone A",
+                "type": "str"
+            },
+            {
+                "label": "Zone B - Lettuce (Min 45%, Max 28°C)",
+                "value": "Zone B",
+                "type": "str"
+            }
+        ],
+        "payload": "",
+        "topic": "topic",
+        "topicType": "msg",
+        "className": "",
+        "x": 270,
+        "y": 60,
+        "wires": [
+            [
+                "11327c108a69183e"
+            ]
+        ]
+    },
+    {
+        "id": "11327c108a69183e",
+        "type": "function",
+        "z": "tab_agriflow",
+        "name": "Save Active Zone",
+        "func": "flow.set('selectedZone', msg.payload);\nnode.status({\n    fill: 'blue',\n    shape: 'dot',\n    text: 'Zone: ' + msg.payload\n});\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 530,
+        "y": 60,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "2c6eb057f2835963",
+        "type": "ui_text",
+        "z": "tab_agriflow",
+        "group": "ui_group_control",
+        "order": 4,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Active Crop",
+        "format": "{{msg.payload.zone}} ({{msg.payload.crop}})",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 1110,
+        "y": 520,
+        "wires": []
     }
 ]
