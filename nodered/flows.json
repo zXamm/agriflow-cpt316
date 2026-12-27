@@ -422,7 +422,8 @@
                 "node_ui_pump",
                 "node_ui_alert",
                 "node_switch_critical",
-                "2c6eb057f2835963"
+                "2c6eb057f2835963",
+                "adf2b78928ed723b"
             ]
         ]
     },
@@ -775,5 +776,46 @@
         "x": 1110,
         "y": 520,
         "wires": []
+    },
+    {
+        "id": "adf2b78928ed723b",
+        "type": "csv",
+        "z": "tab_agriflow",
+        "name": "Format Telemetry Row",
+        "spec": "rfc",
+        "sep": ",",
+        "hdrin": "",
+        "hdrout": "once",
+        "multi": "mult",
+        "ret": "\\r\\n",
+        "temp": "timestamp,zone,crop,moisture,temperature,humidity,pump_status,duration_sec,severity,alert",
+        "skip": "0",
+        "strings": true,
+        "include_empty_strings": "",
+        "include_null_values": "",
+        "x": 1200,
+        "y": 600,
+        "wires": [
+            [
+                "3e9ace48b03c5772"
+            ]
+        ]
+    },
+    {
+        "id": "3e9ace48b03c5772",
+        "type": "file",
+        "z": "tab_agriflow",
+        "name": "Save to telemetry_log.csv",
+        "filename": "C:\\agriflow-cpt316\\logs\\telemetry_log.csv",
+        "filenameType": "str",
+        "appendNewline": false,
+        "createDir": false,
+        "overwriteFile": "false",
+        "encoding": "none",
+        "x": 1470,
+        "y": 600,
+        "wires": [
+            []
+        ]
     }
 ]
